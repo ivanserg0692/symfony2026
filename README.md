@@ -37,6 +37,7 @@
     - [`Task 9`: Application performance optimization, RPS improvement, and PHP environment tuning - completed](#task-9-application-performance-optimization-rps-improvement-and-php-environment-tuning---completed)
     - [`Task 10`: Elasticsearch catalog read model for search, filtering, aggregations, and presets - done](#task-10-elasticsearch-catalog-read-model-for-search-filtering-aggregations-and-presets---done)
     - [`Task 11`: Kubernetes load testing and monitoring - documented](#task-11-kubernetes-load-testing-and-monitoring---documented)
+    - [`Task 12`: Online store frontend development - done](#task-12-online-store-frontend-development---done)
     - [Frontend Application](#frontend-application)
     - [Frontend Screenshots](#frontend-screenshots)
   - [Elasticsearch Catalog Indexing](#elasticsearch-catalog-indexing)
@@ -91,6 +92,7 @@
     - [`Task 9`: Оптимизация производительности приложения, повышение RPS и настройка PHP-окружения - completed](#task-9-%D0%BE%D0%BF%D1%82%D0%B8%D0%BC%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F-%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F-%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%B8%D0%B5-rps-%D0%B8-%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0-php-%D0%BE%D0%BA%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F---completed)
     - [`Task 10`: Elasticsearch read-модель каталога для поиска, фильтрации, агрегаций и пресетов - done](#task-10-elasticsearch-read-%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B0-%D0%B4%D0%BB%D1%8F-%D0%BF%D0%BE%D0%B8%D1%81%D0%BA%D0%B0-%D1%84%D0%B8%D0%BB%D1%8C%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%B8-%D0%B0%D0%B3%D1%80%D0%B5%D0%B3%D0%B0%D1%86%D0%B8%D0%B9-%D0%B8-%D0%BF%D1%80%D0%B5%D1%81%D0%B5%D1%82%D0%BE%D0%B2---done)
     - [`Task 11`: Нагрузочное тестирование и мониторинг Kubernetes — документирование завершено](#task-11-%D0%BD%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BE%D1%87%D0%BD%D0%BE%D0%B5-%D1%82%D0%B5%D1%81%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%B8-%D0%BC%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D0%BD%D0%B3-kubernetes--%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%B7%D0%B0%D0%B2%D0%B5%D1%80%D1%88%D0%B5%D0%BD%D0%BE)
+    - [`Task 12`: Разработка фронтенда интернет-магазина - done](#task-12-%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0-%D1%84%D1%80%D0%BE%D0%BD%D1%82%D0%B5%D0%BD%D0%B4%D0%B0-%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%BD%D0%B5%D1%82-%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD%D0%B0---done)
     - [Frontend-приложение](#frontend-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5)
     - [Скриншоты frontend](#%D1%81%D0%BA%D1%80%D0%B8%D0%BD%D1%88%D0%BE%D1%82%D1%8B-frontend)
   - [Индексация каталога в Elasticsearch](#%D0%B8%D0%BD%D0%B4%D0%B5%D0%BA%D1%81%D0%B0%D1%86%D0%B8%D1%8F-%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3%D0%B0-%D0%B2-elasticsearch)
@@ -179,6 +181,8 @@ Service OpenAPI specs remain internal source contracts. The generated Gateway Op
 | Console tooling | Bootstrap and maintenance commands such as JWT key initialization, admin sync, migrations, fixtures, and refresh-token cleanup. |
 
 ### Online Store Domain
+
+[Storefront guide](symfony/docs/storefront.md) · [Project backlog](BACKLOG.md)
 
 The project also includes an online store domain split across the main Symfony application and the Catalog service. The Catalog service owns products, catalog elements, prices, attributes, images, stock rows, and immutable product snapshots. Cart and Orders owns customer carts, order creation, order items, item prices, and authenticated order reads.
 
@@ -316,7 +320,11 @@ The API Gateway table below describes the external public API surface exposed to
 <!-- START api-endpoints service=api-gateway locale=en sourceType=file source=symfony/public/api-gateway/openapi.json -->
 | Method | Path | Summary |
 | --- | --- | --- |
+| `GET` | `/api/v1/auth/csrf` | Issue CSRF token for auth endpoints |
+| `POST` | `/api/v1/auth/login` | Authenticate user and issue JWT token |
+| `POST` | `/api/v1/auth/logout` | Logout current user |
 | `GET` | `/api/v1/auth/me` | Get current authenticated user |
+| `POST` | `/api/v1/auth/refresh` | Refresh JWT access token |
 | `GET` | `/api/v1/cart` | Get current cart |
 | `DELETE` | `/api/v1/cart` | Clear current cart |
 | `POST` | `/api/v1/cart/items` | Add cart item |
@@ -324,6 +332,8 @@ The API Gateway table below describes the external public API surface exposed to
 | `DELETE` | `/api/v1/cart/items/{itemId}` | Delete cart item |
 | `GET` | `/api/v1/catalog/elements` | List catalog elements |
 | `GET` | `/api/v1/catalog/elements/{id}` | Get catalog element |
+| `GET` | `/api/v1/catalog/media/{key}` | Get a catalog product photograph |
+| `HEAD` | `/api/v1/catalog/media/{key}` | Get catalog photograph headers |
 | `GET` | `/api/v1/catalog/sections` | List active catalog sections |
 | `GET` | `/api/v1/catalog/sections/{id}` | Get catalog section |
 | `GET` | `/api/v1/news` | Paginated list of news. |
@@ -367,11 +377,15 @@ The service tables below describe internal service endpoints generated from each
 
 #### Catalog Service API
 
+[Shared fixture photographs, MinIO import and image URLs](catalog-service/docs/fixture-media.md).
+
 <!-- START api-endpoints service=catalog locale=en sourceType=docker source=catalog-cli -->
 | Method | Path | Summary |
 | --- | --- | --- |
 | `GET` | `/api/catalog/elements` | List catalog elements |
 | `GET` | `/api/catalog/elements/{id}` | Get catalog element |
+| `GET` | `/api/catalog/media/{key}` | Get a catalog product photograph |
+| `HEAD` | `/api/catalog/media/{key}` | Get catalog photograph headers |
 | `GET` | `/api/catalog/sections` | List active catalog sections |
 | `GET` | `/api/catalog/sections/{id}` | Get catalog section |
 | `GET` | `/api/stores` | List active stores |
@@ -561,6 +575,15 @@ The notification recipients are administrators resolved by the application, not 
 - Task file: [symfony/docs/task-11.md](symfony/docs/task-11.md)
 - MR result (EN): [symfony/docs/mr-task-11-en.md](symfony/docs/mr-task-11-en.md)
 - MR result (RU): [symfony/docs/mr-task-11-ru.md](symfony/docs/mr-task-11-ru.md)
+
+#### `Task 12`: Online store frontend development - done
+
+- Brief info: The storefront includes a searchable catalog, product pages, guest and account carts, checkout, and order history. It integrates with the Symfony API and supports light and dark themes. [Frontend repository](https://github.com/ivanserg0692/symfony2026-frontend) · [Storefront guide](symfony/docs/storefront.md)
+- Backend Merge Request 12: <https://github.com/ivanserg0692/symfony2026/pull/16>
+- Frontend Merge Request 12: TBD
+- Task file: [symfony/docs/task-12.md](symfony/docs/task-12.md)
+- MR result (EN): [symfony/docs/mr-task-12-en.md](symfony/docs/mr-task-12-en.md)
+- MR result (RU): [symfony/docs/mr-task-12-ru.md](symfony/docs/mr-task-12-ru.md)
 
 #### Frontend Application
 A separate frontend application was developed with React and Refine:
@@ -1110,6 +1133,8 @@ OpenAPI-спеки сервисов остаются внутренними sour
 
 ### Домен интернет-магазина
 
+[Руководство по витрине](symfony/docs/storefront.md) · [Идеи развития проекта](BACKLOG.md)
+
 В проекте также есть домен интернет-магазина, разделенный между основным Symfony-приложением и Catalog service. Catalog service владеет товарами, элементами каталога, ценами, атрибутами, изображениями, остатками и неизменяемыми product snapshots. Cart and Orders владеет корзинами пользователей, созданием заказов, позициями заказа, ценами позиций и чтением заказов аутентифицированного пользователя.
 
 Checkout списывает остатки через gRPC inventory-контракт Catalog service. Во время списания Catalog создает product snapshots, а Cart and Orders сохраняет в каждом `OrderItem` только ссылку `productSnapshotId`. Исторические ответы заказов должны строиться по этим snapshots, а не по текущим данным товара, поэтому переименование, отключение, изменение цены или удаление текущего товара не переписывает уже созданные заказы.
@@ -1246,7 +1271,11 @@ docker compose down
 <!-- START api-endpoints service=api-gateway locale=ru sourceType=file source=symfony/public/api-gateway/openapi.json -->
 | Method | Path | Описание из OpenAPI |
 | --- | --- | --- |
+| `GET` | `/api/v1/auth/csrf` | Issue CSRF token for auth endpoints |
+| `POST` | `/api/v1/auth/login` | Authenticate user and issue JWT token |
+| `POST` | `/api/v1/auth/logout` | Logout current user |
 | `GET` | `/api/v1/auth/me` | Get current authenticated user |
+| `POST` | `/api/v1/auth/refresh` | Refresh JWT access token |
 | `GET` | `/api/v1/cart` | Get current cart |
 | `DELETE` | `/api/v1/cart` | Clear current cart |
 | `POST` | `/api/v1/cart/items` | Add cart item |
@@ -1254,6 +1283,8 @@ docker compose down
 | `DELETE` | `/api/v1/cart/items/{itemId}` | Delete cart item |
 | `GET` | `/api/v1/catalog/elements` | List catalog elements |
 | `GET` | `/api/v1/catalog/elements/{id}` | Get catalog element |
+| `GET` | `/api/v1/catalog/media/{key}` | Get a catalog product photograph |
+| `HEAD` | `/api/v1/catalog/media/{key}` | Get catalog photograph headers |
 | `GET` | `/api/v1/catalog/sections` | List active catalog sections |
 | `GET` | `/api/v1/catalog/sections/{id}` | Get catalog section |
 | `GET` | `/api/v1/news` | Paginated list of news. |
@@ -1297,11 +1328,15 @@ docker compose down
 
 #### Catalog Service API
 
+[Фотографии fixtures, импорт в MinIO и URL изображений](catalog-service/docs/fixture-media.md).
+
 <!-- START api-endpoints service=catalog locale=ru sourceType=docker source=catalog-cli -->
 | Method | Path | Описание из OpenAPI |
 | --- | --- | --- |
 | `GET` | `/api/catalog/elements` | List catalog elements |
 | `GET` | `/api/catalog/elements/{id}` | Get catalog element |
+| `GET` | `/api/catalog/media/{key}` | Get a catalog product photograph |
+| `HEAD` | `/api/catalog/media/{key}` | Get catalog photograph headers |
 | `GET` | `/api/catalog/sections` | List active catalog sections |
 | `GET` | `/api/catalog/sections/{id}` | Get catalog section |
 | `GET` | `/api/stores` | List active stores |
@@ -1491,6 +1526,15 @@ docker compose down
 - Файл задачи: [symfony/docs/task-11.md](symfony/docs/task-11.md)
 - Результат MR (EN): [symfony/docs/mr-task-11-en.md](symfony/docs/mr-task-11-en.md)
 - Результат MR (RU): [symfony/docs/mr-task-11-ru.md](symfony/docs/mr-task-11-ru.md)
+
+#### `Task 12`: Разработка фронтенда интернет-магазина - done
+
+- Brief info: В витрине доступны каталог с поиском, страницы товаров, гостевая и серверная корзины, оформление и история заказов. Витрина использует Symfony API и поддерживает светлую и тёмную темы. [Репозиторий фронтенда](https://github.com/ivanserg0692/symfony2026-frontend) · [Руководство по витрине](symfony/docs/storefront.md)
+- Backend Merge Request 12: <https://github.com/ivanserg0692/symfony2026/pull/16>
+- Frontend Merge Request 12: TBD
+- Файл задачи: [symfony/docs/task-12.md](symfony/docs/task-12.md)
+- Результат MR (EN): [symfony/docs/mr-task-12-en.md](symfony/docs/mr-task-12-en.md)
+- Результат MR (RU): [symfony/docs/mr-task-12-ru.md](symfony/docs/mr-task-12-ru.md)
 
 #### Frontend-приложение
 Отдельное frontend-приложение разработано на React и Refine:
