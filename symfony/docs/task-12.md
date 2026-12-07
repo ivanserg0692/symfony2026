@@ -28,7 +28,7 @@
 
 ### Статус
 
-**Запланировано (`planned`).** На текущем этапе оформляется только документация задачи. Реализация фронтенда и проверка пользовательских сценариев ещё не выполнены.
+**Готово (`done`).** Реализованы каталог, корзина, оформление и история заказов. Текущие пользовательские сценарии описаны в [руководстве по витрине](storefront.md#русский).
 
 ### Название
 
@@ -92,7 +92,7 @@
 
 ### Status
 
-**Planned (`planned`).** The current change only prepares task documentation. Frontend implementation and user-flow verification have not been completed.
+**Done (`done`).** The storefront includes the catalog, cart, checkout, and order history. The [storefront guide](storefront.md#english) describes the available user flows.
 
 ### Title
 

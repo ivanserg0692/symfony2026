@@ -1,7 +1,32 @@
 # Storefront / Витрина интернет-магазина
 
-<!-- START doctoc -->
-<!-- END doctoc -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [English](#english)
+  - [Catalog, search, filters, and pagination](#catalog-search-filters-and-pagination)
+  - [Product details](#product-details)
+  - [Guest cart](#guest-cart)
+  - [Sign-in and registration](#sign-in-and-registration)
+  - [Moving the guest cart after sign-in](#moving-the-guest-cart-after-sign-in)
+  - [Account cart](#account-cart)
+  - [Checkout](#checkout)
+  - [Order confirmation](#order-confirmation)
+  - [Order history](#order-history)
+  - [Order details](#order-details)
+- [Русский](#%D1%80%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9)
+  - [Каталог, поиск, фильтры и пагинация](#%D0%BA%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3-%D0%BF%D0%BE%D0%B8%D1%81%D0%BA-%D1%84%D0%B8%D0%BB%D1%8C%D1%82%D1%80%D1%8B-%D0%B8-%D0%BF%D0%B0%D0%B3%D0%B8%D0%BD%D0%B0%D1%86%D0%B8%D1%8F)
+  - [Детальная страница товара](#%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F-%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0-%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%B0)
+  - [Гостевая корзина](#%D0%B3%D0%BE%D1%81%D1%82%D0%B5%D0%B2%D0%B0%D1%8F-%D0%BA%D0%BE%D1%80%D0%B7%D0%B8%D0%BD%D0%B0)
+  - [Вход и регистрация](#%D0%B2%D1%85%D0%BE%D0%B4-%D0%B8-%D1%80%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F)
+  - [Перенос гостевой корзины после входа](#%D0%BF%D0%B5%D1%80%D0%B5%D0%BD%D0%BE%D1%81-%D0%B3%D0%BE%D1%81%D1%82%D0%B5%D0%B2%D0%BE%D0%B9-%D0%BA%D0%BE%D1%80%D0%B7%D0%B8%D0%BD%D1%8B-%D0%BF%D0%BE%D1%81%D0%BB%D0%B5-%D0%B2%D1%85%D0%BE%D0%B4%D0%B0)
+  - [Корзина аккаунта](#%D0%BA%D0%BE%D1%80%D0%B7%D0%B8%D0%BD%D0%B0-%D0%B0%D0%BA%D0%BA%D0%B0%D1%83%D0%BD%D1%82%D0%B0)
+  - [Оформление заказа](#%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0)
+  - [Подтверждение заказа](#%D0%BF%D0%BE%D0%B4%D1%82%D0%B2%D0%B5%D1%80%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0)
+  - [История заказов](#%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F-%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%BE%D0%B2)
+  - [Детальная страница заказа](#%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F-%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0-%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ## English
 
@@ -39,6 +64,8 @@ Sign in with an existing account using its email and password. The sign-in form 
 
 If you sign in with products in the guest cart, open the full cart to choose what to do with them. You can merge available products into the account cart, replace the account cart with the guest cart, or keep the account cart and leave guest products for later. The storefront validates availability before replacing the account cart. Products that could not be transferred remain in the guest cart.
 
+![Guest cart and account cart with transfer options](images/frontend/storefront/guest-cart-transfer.jpg)
+
 ### Account cart
 
 Review the products and estimated total on the full cart page. Save quantity changes or remove products before selecting **Checkout**. The cart shows 10 positions per page and the estimate covers all positions.
@@ -54,6 +81,8 @@ Open checkout from a nonempty account cart. Review the products and estimated to
 ### Order confirmation
 
 After creation, checkout shows the order number, status, and a read-only list of purchased products at their saved prices. Select **Open order** to go to the permanent order page, or return to the catalog.
+
+![Confirmation for test order 200289](images/frontend/storefront/order-confirmation.jpg)
 
 ### Order history
 
@@ -103,6 +132,8 @@ Open an order from history or the confirmation page. The page shows the status, 
 
 Если при входе в гостевой корзине были товары, откройте полную страницу корзины и выберите, как с ними поступить. Можно объединить доступные позиции с корзиной аккаунта, заменить её гостевой корзиной или сохранить корзину аккаунта и оставить гостевые позиции на потом. Перед заменой витрина проверяет наличие товаров. Позиции, которые не удалось перенести, остаются в гостевой корзине.
 
+![Гостевая корзина и корзина аккаунта с вариантами переноса](images/frontend/storefront/guest-cart-transfer.jpg)
+
 ### Корзина аккаунта
 
 Проверьте товары и предварительную сумму на полной странице корзины. Здесь можно сохранить новое количество или удалить товар перед переходом к оформлению. На одной странице видно до 10 позиций, а итог учитывает всю корзину.
@@ -118,6 +149,8 @@ Open an order from history or the confirmation page. The page shows the status, 
 ### Подтверждение заказа
 
 После создания заказа витрина показывает его номер, статус и список купленных товаров с сохранёнными ценами и количеством. Состав доступен для просмотра. Кнопка **«Открыть заказ»** ведёт на постоянную страницу заказа. Также можно вернуться в каталог.
+
+![Подтверждение тестового заказа №200289](images/frontend/storefront/order-confirmation.jpg)
 
 ### История заказов
 
