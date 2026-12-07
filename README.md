@@ -182,6 +182,8 @@ Service OpenAPI specs remain internal source contracts. The generated Gateway Op
 
 ### Online Store Domain
 
+[Storefront guide](symfony/docs/storefront.md) · [Project backlog](BACKLOG.md)
+
 The project also includes an online store domain split across the main Symfony application and the Catalog service. The Catalog service owns products, catalog elements, prices, attributes, images, stock rows, and immutable product snapshots. Cart and Orders owns customer carts, order creation, order items, item prices, and authenticated order reads.
 
 Checkout deducts stock through the Catalog gRPC inventory contract. During stock deduction, Catalog creates product snapshots and Cart and Orders stores only the referenced `productSnapshotId` on each `OrderItem`. Historical order responses must use these snapshots instead of current product data, so changing, disabling, repricing, or deleting the current product does not rewrite already placed orders.
@@ -1130,6 +1132,8 @@ OpenAPI-спеки сервисов остаются внутренними sour
 | Console tooling | Bootstrap- и maintenance-команды: JWT keys, admin sync, migrations, fixtures и cleanup refresh tokens. |
 
 ### Домен интернет-магазина
+
+[Руководство по витрине](symfony/docs/storefront.md) · [Идеи развития проекта](BACKLOG.md)
 
 В проекте также есть домен интернет-магазина, разделенный между основным Symfony-приложением и Catalog service. Catalog service владеет товарами, элементами каталога, ценами, атрибутами, изображениями, остатками и неизменяемыми product snapshots. Cart and Orders владеет корзинами пользователей, созданием заказов, позициями заказа, ценами позиций и чтением заказов аутентифицированного пользователя.
 
