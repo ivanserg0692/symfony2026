@@ -159,7 +159,7 @@ API отдает новости, аутентификацию, текущего 
 
 ![Проверка количества товаров и суммы перед оформлением заказа](symfony/docs/images/frontend/storefront/checkout.jpg)
 
-[Подробное руководство по витрине](symfony/docs/storefront.md#русский)
+[Подробное руководство по витрине](symfony/docs/storefront.md#русский) · [Русское руководство в репозитории фронтенда](https://github.com/ivanserg0692/symfony2026-frontend/blob/8a747dc9471d3d97c7de63dc80a8fba44e90ed09/docs/storefront.ru.md)
 
 ### Об авторе
 

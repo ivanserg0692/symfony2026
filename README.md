@@ -159,7 +159,7 @@ The React and Refine frontend includes news and notification screens alongside t
 
 ![Review quantities and the total before placing an order](symfony/docs/images/frontend/storefront/checkout.jpg)
 
-[Full storefront walkthrough](symfony/docs/storefront.md#english)
+[Full storefront walkthrough](symfony/docs/storefront.md#english) · [English guide in the frontend repository](https://github.com/ivanserg0692/symfony2026-frontend/blob/8a747dc9471d3d97c7de63dc80a8fba44e90ed09/docs/storefront.md)
 
 ### About the Author
 
