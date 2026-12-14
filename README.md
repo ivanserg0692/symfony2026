@@ -89,6 +89,8 @@ The main Symfony application lives in `symfony`.
 | Kubernetes · Grafana | **≈1,400 RPS** at the observed peak. The dashboard shows latency, PHP-FPM queues, and ready Pods during HPA scaling. | [Grafana dashboard screenshot](<symfony/docs/images/11 task Symfony services _ Kubernetes _ Combined-1793541598970.png>) |
 | Kubernetes · Elasticsearch Logs and Kibana | **≈1,300–1,500 completed Gateway requests/s** in the later test with higher concurrency, measured from HTTP access logs. | [Test report](symfony/docs/task-11.md#additional-run-with-higher-concurrency) · [Kibana screenshot from an earlier run](<symfony/docs/images/11 task kuber RPS.png>) |
 
+**Hardware reference (1.00×)** — Intel Core i9-13900KF, Ubuntu 22.04 under WSL2. The report covers CPU and memory tests with Sysbench, storage tests with FIO, and a separate two-thread run for comparison with 2-vCPU environments. [Benchmark and comparison methodology](docs/performance/hardware-benchmark.md#normalized-machine-comparison)
+
 [Monitoring and k6 scenarios](#monitoring-and-load-testing) · [Kubernetes monitoring and HTTP logs](#kubernetes-monitoring)
 
 ### Overview

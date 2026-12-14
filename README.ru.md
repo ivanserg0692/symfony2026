@@ -89,6 +89,8 @@
 | Kubernetes · Grafana | **≈1 400 RPS** на наблюдаемом пике. Дашборд показывает задержки, очереди PHP-FPM и готовые Pod при масштабировании через HPA. | [Снимок дашборда Grafana](<symfony/docs/images/11 task Symfony services _ Kubernetes _ Combined-1793541598970.png>) |
 | Kubernetes · Elasticsearch Logs и Kibana | **≈1 300–1 500 завершённых запросов Gateway/с** по HTTP access-логам в более позднем прогоне с повышенной конкурентной нагрузкой. | [Отчёт прогона](symfony/docs/task-11.md#%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D0%BE%D0%B3%D0%BE%D0%BD-%D1%81-%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%BD%D0%BE%D0%B9-%D0%BA%D0%BE%D0%BD%D0%BA%D1%83%D1%80%D0%B5%D0%BD%D1%82%D0%BD%D0%BE%D0%B9-%D0%BD%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%BE%D0%B9) · [Снимок Kibana из более раннего прогона](<symfony/docs/images/11 task kuber RPS.png>) |
 
+**Аппаратный ориентир (1,00×)** — Intel Core i9-13900KF, Ubuntu 22.04 под WSL2. В отчёте приведены замеры CPU и памяти в Sysbench, диска в FIO и отдельный тест на двух потоках для сравнения со стендами на 2 vCPU. [Бенчмарк и методика сравнения стендов](docs/performance/hardware-benchmark.md#normalized-machine-comparison)
+
 [Мониторинг и сценарии k6](#%D0%BC%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D0%BD%D0%B3-%D0%B8-%D0%BD%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BE%D1%87%D0%BD%D0%BE%D0%B5-%D1%82%D0%B5%D1%81%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Мониторинг Kubernetes и HTTP-логи](#%D0%BC%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D0%BD%D0%B3-kubernetes)
 
 ### Обзор
