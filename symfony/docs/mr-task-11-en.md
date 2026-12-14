@@ -53,7 +53,7 @@ The repository now contains three independent Kubernetes Grafana dashboards: [pr
 
 Each Kubernetes dashboard supports one application service or All. PHP-FPM series identify Pods, while shared application metrics are scraped once per logical service. Added resource views include stacked Top 15 Pods by CPU across namespaces and memory usage as a percentage of limit by service, by Pod across namespaces, and by service/container. The memory ratios use summed usage over summed positive limits for the matching containers; containers without a positive limit are excluded. The CPU stack covers only the selected 15 Pods.
 
-Dashboard captures and a reading guide are in the [root README](../../README.md#run-with-kubernetes); dashboard details are in the [Kubernetes monitoring guide](../../kubernetes/README.md#monitoring).
+Dashboard captures and a reading guide are in the [root README](../../README.md#kubernetes-monitoring); dashboard details are in the [Kubernetes monitoring guide](../../kubernetes/README.md#monitoring).
 
 ## 2026-11-01 — Load observations and HTTP logs
 

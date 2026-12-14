@@ -5,7 +5,6 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const METHOD_ORDER = ['get', 'post', 'put', 'patch', 'delete', 'options', 'head', 'trace'];
-const README_PATH = process.argv[2] ?? 'README.md';
 const BLOCK_PATTERN = /<!-- START api-endpoints(?<startParams>[^>]*) -->[\s\S]*?<!-- END api-endpoints(?<endParams>[^>]*) -->/g;
 
 const HEADERS_BY_LOCALE = {
@@ -14,8 +13,15 @@ const HEADERS_BY_LOCALE = {
 };
 
 function main() {
-  const readmePath = resolve(process.cwd(), README_PATH);
+  const paths = process.argv.slice(2);
   const openApiCache = new Map();
+
+  for (const path of paths.length ? paths : ['README.md']) {
+    updateReadme(resolve(process.cwd(), path), openApiCache);
+  }
+}
+
+function updateReadme(readmePath, openApiCache) {
   let readme = readFileSync(readmePath, 'utf8');
 
   if (!BLOCK_PATTERN.test(readme)) {
