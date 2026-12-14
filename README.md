@@ -6,6 +6,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
 - [About the Project](#about-the-project)
+  - [Load Test Results](#load-test-results)
   - [Overview](#overview)
   - [Project Features](#project-features)
   - [Current Status](#current-status)
@@ -79,7 +80,16 @@ The platform combines a news publishing system with an online store. Editors mod
 
 The main Symfony application lives in `symfony`.
 
-![Hello in Symfony](symfony/docs/images/hello-in-symfony.png)
+### Load Test Results
+
+| Environment and source | Recorded result | Evidence |
+| --- | --- | --- |
+| Docker Compose · Grafana | **≈1,750 HTTP requests/s** on average during the stable part of the load test. | [Grafana dashboard screenshot](<docs/images/test dashboard-1790239018436.png>) |
+| Docker Compose `load_test` · k6 | **525.54 HTTP requests/s** on average, **p95 307.64 ms**, **0.00% HTTP failures**. Mixed catalog browsing, cart, and checkout traffic with 300 virtual users. | [Task 9 test results](#task-9-performance-result) |
+| Kubernetes · Grafana | **≈1,400 RPS** at the observed peak. The dashboard shows latency, PHP-FPM queues, and ready Pods during HPA scaling. | [Grafana dashboard screenshot](<symfony/docs/images/11 task Symfony services _ Kubernetes _ Combined-1793541598970.png>) |
+| Kubernetes · Elasticsearch Logs and Kibana | **≈1,300–1,500 completed Gateway requests/s** in the later test with higher concurrency, measured from HTTP access logs. | [Test report](symfony/docs/task-11.md#additional-run-with-higher-concurrency) · [Kibana screenshot from an earlier run](<symfony/docs/images/11 task kuber RPS.png>) |
+
+[Monitoring and k6 scenarios](#monitoring-and-load-testing) · [Kubernetes monitoring and HTTP logs](#kubernetes-monitoring)
 
 ### Overview
 

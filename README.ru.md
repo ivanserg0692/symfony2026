@@ -6,6 +6,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
 - [О проекте](#%D0%BE-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B5)
+  - [Результаты нагрузочных тестов](#%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D1%8B-%D0%BD%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BE%D1%87%D0%BD%D1%8B%D1%85-%D1%82%D0%B5%D1%81%D1%82%D0%BE%D0%B2)
   - [Обзор](#%D0%BE%D0%B1%D0%B7%D0%BE%D1%80)
   - [Возможности проекта](#%D0%B2%D0%BE%D0%B7%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%D1%81%D1%82%D0%B8-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B0)
   - [Текущий статус](#%D1%82%D0%B5%D0%BA%D1%83%D1%89%D0%B8%D0%B9-%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81)
@@ -79,7 +80,16 @@
 
 Код основного Symfony-приложения находится в каталоге `symfony`.
 
-![Hello in Symfony](symfony/docs/images/hello-in-symfony.png)
+### Результаты нагрузочных тестов
+
+| Стенд и источник | Зафиксированный результат | Материалы |
+| --- | --- | --- |
+| Docker Compose · Grafana | В среднем **≈1 750 HTTP-запросов/с** на стабильном участке прогона. | [Снимок дашборда Grafana](<docs/images/test dashboard-1790239018436.png>) |
+| Docker Compose `load_test` · k6 | В среднем **525,54 HTTP-запроса/с**, **p95 307,64 мс**, **0,00% HTTP-ошибок**. Смешанная нагрузка на каталог, корзину и оформление заказа с 300 виртуальными пользователями. | [Результаты прогона Task 9](#%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82-%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8-task-9) |
+| Kubernetes · Grafana | **≈1 400 RPS** на наблюдаемом пике. Дашборд показывает задержки, очереди PHP-FPM и готовые Pod при масштабировании через HPA. | [Снимок дашборда Grafana](<symfony/docs/images/11 task Symfony services _ Kubernetes _ Combined-1793541598970.png>) |
+| Kubernetes · Elasticsearch Logs и Kibana | **≈1 300–1 500 завершённых запросов Gateway/с** по HTTP access-логам в более позднем прогоне с повышенной конкурентной нагрузкой. | [Отчёт прогона](symfony/docs/task-11.md#%D0%B4%D0%BE%D0%BF%D0%BE%D0%BB%D0%BD%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D0%BE%D0%B3%D0%BE%D0%BD-%D1%81-%D0%BF%D0%BE%D0%B2%D1%8B%D1%88%D0%B5%D0%BD%D0%BD%D0%BE%D0%B9-%D0%BA%D0%BE%D0%BD%D0%BA%D1%83%D1%80%D0%B5%D0%BD%D1%82%D0%BD%D0%BE%D0%B9-%D0%BD%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%BE%D0%B9) · [Снимок Kibana из более раннего прогона](<symfony/docs/images/11 task kuber RPS.png>) |
+
+[Мониторинг и сценарии k6](#%D0%BC%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D0%BD%D0%B3-%D0%B8-%D0%BD%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BE%D1%87%D0%BD%D0%BE%D0%B5-%D1%82%D0%B5%D1%81%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Мониторинг Kubernetes и HTTP-логи](#%D0%BC%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D0%BD%D0%B3-kubernetes)
 
 ### Обзор
 
