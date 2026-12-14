@@ -53,7 +53,7 @@
 
 В каждом Kubernetes dashboard можно выбрать один сервис или All. Серии PHP-FPM различаются по Pod, а общие application metrics снимаются один раз на логический сервис. Добавлены stacked Top 15 Pod по CPU во всех namespace и графики использования памяти как процента лимита по сервису, Pod во всех namespace и паре service/container. Процент рассчитывается по суммам использования и положительных лимитов соответствующих контейнеров; контейнеры без положительного лимита исключаются. CPU stack охватывает только выбранные 15 Pod.
 
-Снимки dashboard и пояснения находятся в [корневом README](../../README.md#run-with-kubernetes), детали — в [инструкции по мониторингу Kubernetes](../../kubernetes/README.md#monitoring).
+Снимки dashboard и пояснения находятся в [корневом README](../../README.ru.md#мониторинг-kubernetes), детали — в [инструкции по мониторингу Kubernetes](../../kubernetes/README.md#monitoring).
 
 ## 2026-11-01 — Нагрузочные наблюдения и HTTP-логи
 
