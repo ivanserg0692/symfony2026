@@ -11,6 +11,8 @@
   - [Current Status](#current-status)
   - [Frontend Application](#frontend-application)
   - [Frontend Screenshots](#frontend-screenshots)
+    - [Storefront](#storefront)
+  - [About the Author](#about-the-author)
 - [Architecture and Technology Stack](#architecture-and-technology-stack)
   - [Service Architecture](#service-architecture)
     - [API Gateway](#api-gateway)
@@ -73,25 +75,37 @@
 
 ## About the Project
 
-This is a Symfony learning project that implements a small news platform with an API, an EasyAdmin back office, JWT authentication, news moderation, and administrator notifications.
+The platform combines a news publishing system with an online store. Editors moderate news in EasyAdmin. Shoppers use the storefront to find products, manage a cart, place orders, and view past purchases. The API Gateway routes public requests to the main Symfony application and the catalog and cart services.
 
-The Symfony codebase itself lives in `symfony`.
+The main Symfony application lives in `symfony`.
 
 ![Hello in Symfony](symfony/docs/images/hello-in-symfony.png)
 
 ### Overview
 
-The project demonstrates how the public API, the admin UI, and internal application workflows can work together in a Symfony application.
+At checkout, the cart and order service calls the catalog service over gRPC to deduct stock. The catalog saves a snapshot of each purchased product. Each order item records the price paid and a reference to its snapshot, so the order still shows the original name, image, and price after the catalog changes.
 
 The API exposes news, authentication, current-user, and notification operations under `api/v1`. The EasyAdmin back office manages users, groups, news, statuses, and other administrative data. News moderation is performed in the admin UI, and moving a news item to `on_moderation` creates notifications for administrators.
 
 ### Project Features
 
+**Authentication**
+
 - JWT authentication with access tokens, refresh tokens, HttpOnly cookies, CSRF protection for unsafe API methods, login throttling, and Cloudflare Turnstile validation.
+**News and moderation**
+
 - News API with list/detail endpoints, pagination, sorting, serialization groups, and visibility rules based on the current user.
 - Notification API for reading, marking as read, and deleting the current user's notifications.
 - EasyAdmin back office for managing users, groups, news, statuses, and related data.
 - Moderation workflow where news entering the `on_moderation` status notifies administrators by email and by internal notifications.
+**Online store**
+
+- Search the catalog and filter by category, price, or availability.
+- Add products to a guest cart and transfer them to an account cart after signing in.
+- Place an order and view its items and purchase prices in the order history.
+
+**Development environment**
+
 - Docker Compose environment with PostgreSQL, Symfony CLI tooling, Swagger UI, migrations, fixtures, and local development commands.
 
 ### Current Status
@@ -103,15 +117,41 @@ The API exposes news, authentication, current-user, and notification operations 
 - News list/detail API endpoints are available
 - Notification API endpoints are available for authenticated users
 - EasyAdmin-driven news moderation can notify administrators
+- Checkout creates an order with the status `pending`. Payment and delivery are planned.
 
 ### Frontend Application
-A separate frontend application was developed with React and Refine:
-<https://github.com/ivanserg0692/symfony2026-frontend>
+The React and Refine frontend includes news and notification screens alongside the storefront. Shoppers can browse the catalog as guests and sign in to complete a purchase.
+
+[Frontend repository](https://github.com/ivanserg0692/symfony2026-frontend)
 
 ### Frontend Screenshots
 ![Frontend news list](symfony/docs/images/frontend/news_list.png)
 
 ![Frontend notification list](symfony/docs/images/frontend/notification_list.png)
+
+#### Storefront
+
+*Browse the catalog and filter products*
+
+![Browse the catalog and filter products](symfony/docs/images/frontend/storefront/catalog.jpg)
+
+*Check the price and availability on the product page*
+
+![Check the price and availability on the product page](symfony/docs/images/frontend/storefront/product.jpg)
+
+*Review items in the guest cart*
+
+![Review items in the guest cart](symfony/docs/images/frontend/storefront/guest-cart.jpg)
+
+*Review quantities and the total before placing an order*
+
+![Review quantities and the total before placing an order](symfony/docs/images/frontend/storefront/checkout.jpg)
+
+[Full storefront walkthrough](symfony/docs/storefront.md#english)
+
+### About the Author
+
+I built the storefront checkout around a boundary between two services. The catalog owns stock and product snapshots, while the cart and order service owns order items and purchase prices. I used the same boundary for order history: after verifying access to an order, the service fetches its product snapshots in one gRPC request.
 
 ## Architecture and Technology Stack
 
